@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Docs Editor</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/dashboard.html" class="btn btn-ghost">Back</a>
+        <input
+          id="doc-title"
+          class="title-input"
+          type="text"
+          maxlength="200"
+          aria-label="Document title"
+          placeholder="Untitled document"
+        />
+        <span id="save-status" class="save-status">Saved</span>
+      </div>
+      <div class="topbar-right">
+        <button id="save-btn" type="button" class="btn-primary" disabled>Save</button>
+        <button id="history-btn" type="button">History</button>
+        <button id="export-md-btn" type="button">Export MD</button>
+        <button id="export-pdf-btn" type="button">Export PDF</button>
+        <button id="share-btn" type="button" class="hidden">
+          Share
+        </button>
+        <button id="logout-btn" type="button">Log out</button>
+      </div>
+    </header>
+
+    <div class="toolbar" role="toolbar" aria-label="Text formatting">
+      <div class="toolbar-group">
+      <button type="button" data-action="bold" title="Bold"><strong>B</strong></button>
+      <button type="button" data-action="italic" title="Italic"><em>I</em></button>
+      <button type="button" data-action="underline" title="Underline"><u>U</u></button>
+      </div>
+      <div class="toolbar-group">
+      <button type="button" data-action="paragraph" title="Paragraph">P</button>
+      <button type="button" data-action="h1" title="Heading 1">H1</button>
+      <button type="button" data-action="h2" title="Heading 2">H2</button>
+      <button type="button" data-action="h3" title="Heading 3">H3</button>
+      </div>
+      <div class="toolbar-group">
+      <button type="button" data-action="bulletList" title="Bulleted list">• List</button>
+      <button type="button" data-action="orderedList" title="Numbered list">1. List</button>
+      </div>
+    </div>
+
+    <main class="editor-shell">
+      <div id="editor-banner" class="banner warning hidden" role="alert">
+        <span id="editor-banner-text"></span>
+        <button id="retry-save-btn" type="button" class="hidden">Retry save</button>
+      </div>
+
+      <div class="editor-paper">
+        <div id="editor"></div>
+      </div>
+    </main>
+
+    <dialog id="share-dialog">
+      <h2>Share document</h2>
+      <div id="share-error" class="banner error hidden" role="alert"></div>
+      <form id="share-form" class="share-form">
+        <select id="share-user-select" aria-label="Choose a user to share with"></select>
+        <select id="share-role-select" aria-label="Choose access role">
+          <option value="editor">Editor</option>
+          <option value="viewer">Viewer</option>
+        </select>
+        <button id="share-submit-btn" type="submit" class="btn-primary">Share</button>
+      </form>
+      <ul id="share-list" class="share-list"></ul>
+      <div class="dialog-actions">
+        <button id="share-close-btn" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="history-dialog">
+      <h2>Version history</h2>
+      <div id="history-error" class="banner error hidden" role="alert"></div>
+      <ul id="history-list" class="share-list"></ul>
+      <div class="dialog-actions">
+        <button id="history-close-btn" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/js/editor.js"></script>
+  </body>
+</html>

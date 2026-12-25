@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Docs Editor — Dashboard</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand">Docs Editor</span>
+      </div>
+      <div class="topbar-right">
+        <span id="current-user" class="muted"></span>
+        <button id="logout-btn" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="dashboard-error" class="banner error hidden" role="alert"></div>
+
+      <section class="dashboard-actions">
+        <button id="new-doc-btn" type="button" class="btn-primary">
+          New document
+        </button>
+
+        <div class="import-box" id="drop-zone">
+          <p class="drop-title">Drag and drop a file here</p>
+          <div class="import-row">
+            <input id="import-file" type="file" accept=".txt,.md,.docx" class="hidden" />
+            <button id="import-btn" type="button">Upload file</button>
+          </div>
+          <p class="import-note">
+            Supported: .txt, .md, and .docx (up to 2 MB). Tables and images are dropped.
+          </p>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>Owned by me</h2>
+        <div id="owned-container"></div>
+      </section>
+
+      <section class="doc-section">
+        <h2>Shared with me</h2>
+        <div id="shared-container"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/dashboard.js"></script>
+    <script type="module" src="/js/dropzone.js"></script>
+  </body>
+</html>
